@@ -4,6 +4,7 @@ import {
   Model,
   DataType,
   ForeignKey,
+  BelongsTo,
 } from 'sequelize-typescript';
 import { User } from '../../user/entities/user.entity';
 
@@ -37,4 +38,7 @@ export class Promotion extends Model<Promotion> {
     defaultValue: 'pending',
   })
   status: 'pending' | 'approved' | 'rejected';
+
+  @BelongsTo(() => User)
+  user: User;
 }

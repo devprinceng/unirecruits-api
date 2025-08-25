@@ -1,4 +1,5 @@
-import { Table, Column, Model, DataType } from 'sequelize-typescript';
+import { Table, Column, Model, DataType, HasMany } from 'sequelize-typescript';
+import { Promotion } from 'src/components/promotion/entities/promotion.entity';
 
 @Table({ tableName: 'users' })
 export class User extends Model<User> {
@@ -44,4 +45,7 @@ export class User extends Model<User> {
 
   @Column({ type: DataType.STRING })
   resumeUrl: string;
+
+  @HasMany(() => Promotion)
+  promotions: Promotion[];
 }
