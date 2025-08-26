@@ -1,14 +1,20 @@
-import { Table, Column, Model, DataType, HasMany } from 'sequelize-typescript';
+import {
+  Table,
+  Column,
+  Model,
+  DataType,
+  HasMany,
+  PrimaryKey,
+  Default,
+} from 'sequelize-typescript';
 import { Promotion } from 'src/components/promotion/entities/promotion.entity';
 
-@Table({ tableName: 'users' })
+@Table({ tableName: 'users', timestamps: true })
 export class User extends Model<User> {
-  @Column({
-    type: DataType.UUID,
-    defaultValue: DataType.UUIDV4,
-    primaryKey: true,
-  })
-  id: string;
+  @PrimaryKey
+  @Default(DataType.UUIDV4)
+  @Column(DataType.UUID)
+  declare id: string;
 
   @Column({ type: DataType.STRING, allowNull: false })
   firstName: string;
@@ -40,7 +46,10 @@ export class User extends Model<User> {
   @Column({ type: DataType.STRING })
   currentLevel: string;
 
-  @Column({ type: DataType.STRING })
+  @Column({
+    type: DataType.STRING(255),
+    allowNull: false,
+  })
   password: string;
 
   @Column({ type: DataType.STRING })

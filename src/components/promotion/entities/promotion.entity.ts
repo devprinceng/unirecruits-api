@@ -15,7 +15,7 @@ export class Promotion extends Model<Promotion> {
     defaultValue: DataType.UUIDV4,
     primaryKey: true,
   })
-  id: string;
+  declare id: string;
 
   @ForeignKey(() => User)
   @Column({ type: DataType.UUID })
