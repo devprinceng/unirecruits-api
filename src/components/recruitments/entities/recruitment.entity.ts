@@ -1,12 +1,17 @@
-import { Table, Column, Model, DataType } from 'sequelize-typescript';
+import {
+  Table,
+  Column,
+  Model,
+  DataType,
+  PrimaryKey,
+  Default,
+} from 'sequelize-typescript';
 
-@Table({ tableName: 'recruitments' })
+@Table({ tableName: 'recruitments', timestamps: true })
 export class Recruitment extends Model<Recruitment> {
-  @Column({
-    type: DataType.UUID,
-    defaultValue: DataType.UUIDV4,
-    primaryKey: true,
-  })
+  @PrimaryKey
+  @Default(DataType.UUIDV4)
+  @Column(DataType.UUID)
   declare id: string;
 
   @Column({ type: DataType.STRING, allowNull: false })
@@ -18,7 +23,7 @@ export class Recruitment extends Model<Recruitment> {
   @Column({ type: DataType.TEXT })
   description: string;
 
-  @Column({ type: DataType.ARRAY(DataType.STRING) })
+  @Column({ type: DataType.JSON })
   requirements: string[];
 
   @Column({ type: DataType.DATE })

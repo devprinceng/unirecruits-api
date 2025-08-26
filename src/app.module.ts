@@ -9,6 +9,8 @@ import { User } from './components/user/entities/user.entity';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { UserModule } from './components/user/user.module';
 import { Promotion } from './components/promotion/entities/promotion.entity';
+import { Recruitment } from './components/recruitments/entities/recruitment.entity';
+import { RecruitmentsModule } from './components/recruitments/recruitments.module';
 
 @Module({
   imports: [
@@ -19,7 +21,7 @@ import { Promotion } from './components/promotion/entities/promotion.entity';
       username: 'root',
       password: '',
       database: 'unirecruits_db',
-      models: [User, Promotion],
+      models: [User, Promotion, Recruitment],
       autoLoadModels: true,
       synchronize: true,
     }),
@@ -27,6 +29,7 @@ import { Promotion } from './components/promotion/entities/promotion.entity';
     // PromotionModule,
     // RecruitmentsModule,
     AuthModule,
+    RecruitmentsModule,
   ],
   controllers: [AppController, AuthController],
   providers: [AppService],
