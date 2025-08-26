@@ -1,6 +1,8 @@
 import { UserResponseDto } from '../../components/user/dto/user-response.dto';
 
 export class LoginResponseDto {
-  access_token: string;
-  user: Partial<UserResponseDto>;
+  token?: string;
+  user?: Partial<UserResponseDto>;
+  message: string;
+  code: number;
 }

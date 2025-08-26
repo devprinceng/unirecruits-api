@@ -16,10 +16,11 @@ import { UserResponseDto } from './dto/user-response.dto';
 export class UserService {
   constructor(@InjectModel(User) private userModel: typeof User) {}
 
-  async createUser(dto: Partial<CreateUserDto>) {
+  async createUser(dto: Partial<CreateUserDto>, filename: string) {
     const existingUser = await this.userModel.findOne({
       where: { email: dto.email },
     });
+
     if (existingUser) {
       throw new UnauthorizedException({
         message: 'Email already exists',
@@ -33,13 +34,16 @@ export class UserService {
     const newUser = await this.userModel.create({
       ...dto,
       password: hashedPassword,
-      role: dto.role || 'staff',
+      resumeUrl: filename,
     } as CreationAttributes<User>);
+
+    // strip password safely
+    const { password, ...safeUser } = newUser.get({ plain: true });
 
     return {
       message: 'User registered successfully',
       code: 201,
-      data: UserResponseDto.toResponse(newUser),
+      data: safeUser,
     };
   }
 

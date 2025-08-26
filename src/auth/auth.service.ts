@@ -2,7 +2,6 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { UserService } from '../components/user/user.service';
-import { CreateUserDto } from 'src/components/user/dto/create-user.dto';
 import { LoginDto } from 'src/auth/dto/login.dto';
 import { UserResponseDto } from 'src/components/user/dto/user-response.dto';
 import { LoginResponseDto } from './dto/login-response.dto';
@@ -46,12 +45,14 @@ export class AuthService {
     };
 
     return {
-      access_token,
+      code: 200,
+      message: 'Login Successful',
+      token: access_token,
       user: userResponse,
     };
   }
 
-  async register(userData: Partial<CreateUserDto>) {
-    return this.UserService.createUser(userData);
-  }
+  //   async register(userData: Partial<CreateUserDto>) {
+  //     return this.UserService.createUser(userData);
+  //   }
 }
