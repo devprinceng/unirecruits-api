@@ -19,15 +19,13 @@ import { UniversalBodyInterceptor } from 'src/common/interceptors/universal-body
 
 @Controller('admin/recruitments')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@UseInterceptors(new UniversalBodyInterceptor('recruitments'))
+@UseInterceptors(new UniversalBodyInterceptor())
 @Roles('admin')
 export class AdminRecruitmentsController {
   constructor(private readonly recruitmentsService: RecruitmentsService) {}
 
   @Post('')
-  create(@Body() createRecruitmentDto: CreateRecruitmentDto, @Req() req) {
-    console.log(createRecruitmentDto);
-
+  create(@Body() createRecruitmentDto: CreateRecruitmentDto) {
     return this.recruitmentsService.create(createRecruitmentDto);
   }
 
