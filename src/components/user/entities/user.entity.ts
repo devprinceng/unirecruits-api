@@ -58,3 +58,8 @@ export class User extends Model<User> {
   @HasMany(() => Promotion)
   promotions: Promotion[];
 }
+
+export enum Role {
+  Admin = 'admin',
+  Staff = 'staff',
+}
