@@ -1,26 +1,9 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Body,
-  // Patch,
-  Param,
-  Delete,
-  UseGuards,
-} from '@nestjs/common';
+import { Controller, Get, Param } from '@nestjs/common';
 import { RecruitmentsService } from './recruitments.service';
-import { CreateRecruitmentDto } from './dto/create-recruitment.dto';
-// import { Roles } from 'src/auth/roles.decorator';
-// import { UpdateRecruitmentDto } from './dto/update-recruitment.dto';
 
-@Controller('admin/recruitments')
+@Controller('recruitments')
 export class RecruitmentsController {
   constructor(private readonly recruitmentsService: RecruitmentsService) {}
-
-  @Post()
-  create(@Body() createRecruitmentDto: CreateRecruitmentDto) {
-    return this.recruitmentsService.create(createRecruitmentDto);
-  }
 
   @Get()
   findAll() {
@@ -30,18 +13,5 @@ export class RecruitmentsController {
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.recruitmentsService.findOne(id);
-  }
-
-  // @Patch(':id')
-  // update(
-  //   @Param('id') id: string,
-  //   @Body() updateRecruitmentDto: UpdateRecruitmentDto,
-  // ) {
-  //   return this.recruitmentsService.update(id, updateRecruitmentDto);
-  // }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.recruitmentsService.remove(id);
   }
 }

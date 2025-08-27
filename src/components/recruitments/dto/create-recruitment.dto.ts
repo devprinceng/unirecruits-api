@@ -1,3 +1,4 @@
+import { Transform } from 'class-transformer';
 import { IsString, IsArray, IsDateString, IsOptional } from 'class-validator';
 
 export class CreateRecruitmentDto {
@@ -11,6 +12,9 @@ export class CreateRecruitmentDto {
   description: string;
 
   @IsArray()
+  @Transform(({ value }) =>
+    typeof value === 'string' ? value.split(',') : value,
+  )
   requirements: string[];
 
   @IsDateString()

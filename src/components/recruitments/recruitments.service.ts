@@ -17,6 +17,7 @@ export class RecruitmentsService {
 
   async create(createRecruitmentDto: CreateRecruitmentDto) {
     try {
+      console.log(createRecruitmentDto);
       const recruitmentData: Partial<Recruitment> = {
         title: createRecruitmentDto.title,
         department: createRecruitmentDto.department,
@@ -69,29 +70,36 @@ export class RecruitmentsService {
     };
   }
 
-  // async update(id: string, updateRecruitmentDto: UpdateRecruitmentDto) {
-  //   const recruitment = await this.recruitmentModel.findByPk(id);
-  //   if (!recruitment) {
-  //     throw new NotFoundException({
-  //       message: 'Recruitment not found',
-  //       code: 404,
-  //     });
-  //   }
+  async update(id: string, updateRecruitmentDto: UpdateRecruitmentDto) {
+    const recruitment = await this.recruitmentModel.findByPk(id);
+    if (!recruitment) {
+      throw new NotFoundException({
+        message: 'Recruitment not found',
+        code: 404,
+      });
+    }
 
-  //   // If closingDate provided as string, convert to Date
-  //   const payload: UpdateRecruitmentDto = { ...updateRecruitmentDto };
-  //   if (payload.closingDate && typeof payload.closingDate === 'string') {
-  //     payload.closingDate = new Date(payload.closingDate);
-  //   }
+    // Convert closingDate if provided
+    const payload = { ...updateRecruitmentDto } as any;
+    if (payload.closingDate && typeof payload.closingDate === 'string') {
+      const date = new Date(payload.closingDate);
+      if (isNaN(date.getTime())) {
+        throw new BadRequestException({
+          message: 'Invalid closingDate format',
+          code: 400,
+        });
+      }
+      payload.closingDate = date;
+    }
 
-  //   await recruitment.update(payload);
+    await recruitment.update(payload);
 
-  //   return {
-  //     message: 'Recruitment updated successfully',
-  //     code: 200,
-  //     data: recruitment.get({ plain: true }),
-  //   };
-  // }
+    return {
+      message: 'Recruitment updated successfully',
+      code: 200,
+      data: recruitment.get({ plain: true }),
+    };
+  }
 
   async remove(id: string) {
     const recruitment = await this.recruitmentModel.findByPk(id);
