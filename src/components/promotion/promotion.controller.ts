@@ -6,12 +6,20 @@ import {
   Patch,
   Param,
   Delete,
+  UseInterceptors,
+  UseGuards,
 } from '@nestjs/common';
 import { PromotionService } from './promotion.service';
 import { CreatePromotionDto } from './dto/create-promotion.dto';
 import { UpdatePromotionDto } from './dto/update-promotion.dto';
-
-@Controller('promotion')
+import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { RolesGuard } from 'src/auth/roles.guard';
+import { Roles } from 'src/auth/roles.decorator';
+import { UniversalBodyInterceptor } from 'src/common/interceptors/universal-body.interceptor';
+@Controller('promotions')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('staff')
+@UseInterceptors(new UniversalBodyInterceptor())
 export class PromotionController {
   constructor(private readonly promotionService: PromotionService) {}
 

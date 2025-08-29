@@ -11,6 +11,7 @@ import { UserModule } from './components/user/user.module';
 import { Promotion } from './components/promotion/entities/promotion.entity';
 import { Recruitment } from './components/recruitments/entities/recruitment.entity';
 import { RecruitmentsModule } from './components/recruitments/recruitments.module';
+import { PromotionModule } from './components/promotion/promotion.module';
 
 @Module({
   imports: [
@@ -26,7 +27,7 @@ import { RecruitmentsModule } from './components/recruitments/recruitments.modul
       synchronize: true,
     }),
     UserModule,
-    // PromotionModule,
+    PromotionModule,
     // RecruitmentsModule,
     AuthModule,
     RecruitmentsModule,
