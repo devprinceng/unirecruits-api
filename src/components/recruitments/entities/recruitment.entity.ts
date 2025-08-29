@@ -5,7 +5,9 @@ import {
   DataType,
   PrimaryKey,
   Default,
+  HasMany,
 } from 'sequelize-typescript';
+import { Application } from 'src/components/recruitment-application/entities/recruitment-application.entity';
 
 @Table({ tableName: 'recruitments', timestamps: true })
 export class Recruitment extends Model<Recruitment> {
@@ -31,4 +33,7 @@ export class Recruitment extends Model<Recruitment> {
 
   @Column({ type: DataType.ENUM('open', 'closed'), defaultValue: 'open' })
   status: 'open' | 'closed';
+
+  @HasMany(() => Application)
+  applications: Application[];
 }

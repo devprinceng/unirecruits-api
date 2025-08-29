@@ -4,9 +4,10 @@ import { RecruitmentsController } from './recruitments.controller';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { Recruitment } from './entities/recruitment.entity';
 import { AdminRecruitmentsController } from './admin-recruitments.controller';
+import { Application } from '../recruitment-application/entities/recruitment-application.entity';
 
 @Module({
-  imports: [SequelizeModule.forFeature([Recruitment])],
+  imports: [SequelizeModule.forFeature([Recruitment, Application])],
   controllers: [RecruitmentsController, AdminRecruitmentsController],
   providers: [RecruitmentsService],
   exports: [RecruitmentsService],

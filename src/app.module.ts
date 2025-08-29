@@ -12,6 +12,8 @@ import { Promotion } from './components/promotion/entities/promotion.entity';
 import { Recruitment } from './components/recruitments/entities/recruitment.entity';
 import { RecruitmentsModule } from './components/recruitments/recruitments.module';
 import { PromotionModule } from './components/promotion/promotion.module';
+import { Application } from './components/recruitment-application/entities/recruitment-application.entity';
+import { RecruitmentApplicationModule } from './components/recruitment-application/recruitment-application.module';
 
 @Module({
   imports: [
@@ -22,13 +24,13 @@ import { PromotionModule } from './components/promotion/promotion.module';
       username: 'root',
       password: '',
       database: 'unirecruits_db',
-      models: [User, Promotion, Recruitment],
+      models: [User, Promotion, Recruitment, Application],
       autoLoadModels: true,
       synchronize: true,
     }),
     UserModule,
     PromotionModule,
-    // RecruitmentsModule,
+    RecruitmentApplicationModule,
     AuthModule,
     RecruitmentsModule,
   ],
