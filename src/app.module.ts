@@ -14,6 +14,7 @@ import { RecruitmentsModule } from './components/recruitments/recruitments.modul
 import { PromotionModule } from './components/promotion/promotion.module';
 import { Application } from './components/recruitment-application/entities/recruitment-application.entity';
 import { RecruitmentApplicationModule } from './components/recruitment-application/recruitment-application.module';
+import { EventsModule } from './shared/events/events.module';
 
 @Module({
   imports: [
@@ -28,11 +29,13 @@ import { RecruitmentApplicationModule } from './components/recruitment-applicati
       autoLoadModels: true,
       synchronize: true,
     }),
+    EventsModule,
     UserModule,
     PromotionModule,
     RecruitmentApplicationModule,
     AuthModule,
     RecruitmentsModule,
+    EventsModule,
   ],
   controllers: [AppController, AuthController],
   providers: [AppService],

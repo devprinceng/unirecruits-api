@@ -17,7 +17,6 @@ export class RecruitmentsService {
 
   async create(createRecruitmentDto: CreateRecruitmentDto) {
     try {
-      console.log(createRecruitmentDto);
       const recruitmentData: Partial<Recruitment> = {
         title: createRecruitmentDto.title,
         department: createRecruitmentDto.department,

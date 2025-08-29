@@ -1,54 +1,89 @@
 import {
-  Controller,
-  Get,
-  Post,
   Body,
-  Patch,
-  Param,
+  Controller,
   Delete,
+  Get,
+  Param,
+  Post,
+  Patch,
+  UseInterceptors,
+  UploadedFile,
 } from '@nestjs/common';
 import { RecruitmentApplicationService } from './recruitment-application.service';
-import { CreateRecruitmentApplicationDto } from './dto/create-recruitment-application.dto';
-import { UpdateRecruitmentApplicationDto } from './dto/update-recruitment-application.dto';
+import { CreateApplicationDto } from './dto/create-recruitment-application.dto';
+import { UpdateApplicationDto } from './dto/update-recruitment-application.dto';
+import { FileInterceptor } from '@nestjs/platform-express';
 
-@Controller('Application')
+@Controller('applications')
 export class RecruitmentApplicationController {
   constructor(
-    private readonly recruitmentApplicationService: RecruitmentApplicationService,
+    private readonly applicationService: RecruitmentApplicationService,
   ) {}
 
   @Post()
-  create(
-    @Body() createRecruitmentApplicationDto: CreateRecruitmentApplicationDto,
+  @UseInterceptors(
+    FileInterceptor('resumeUrl', {
+      dest: './uploads/applicants-resume',
+    }),
+  )
+  async create(
+    @Body() dto: CreateApplicationDto,
+    @UploadedFile() file?: Express.Multer.File,
   ) {
-    return this.recruitmentApplicationService.create(
-      createRecruitmentApplicationDto,
+    const application = await this.applicationService.create(
+      dto,
+      file?.filename as string,
     );
+    return {
+      success: true,
+      message: 'Application submitted successfully',
+      data: application,
+    };
   }
 
   @Get()
-  findAll() {
-    return this.recruitmentApplicationService.findAll();
+  async findAll() {
+    const applications = await this.applicationService.findAll();
+    return {
+      success: true,
+      message: 'Applications retrieved successfully',
+      data: applications,
+    };
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.recruitmentApplicationService.findOne(+id);
+  async findOne(@Param('id') id: string) {
+    const application = await this.applicationService.findOne(id);
+    return {
+      success: true,
+      message: application
+        ? 'Application retrieved successfully'
+        : 'Application not found',
+      data: application,
+    };
   }
 
   @Patch(':id')
-  update(
-    @Param('id') id: string,
-    @Body() updateRecruitmentApplicationDto: UpdateRecruitmentApplicationDto,
-  ) {
-    return this.recruitmentApplicationService.update(
-      +id,
-      updateRecruitmentApplicationDto,
-    );
+  async update(@Param('id') id: string, @Body() dto: UpdateApplicationDto) {
+    const updated = await this.applicationService.update(id, dto);
+    return {
+      success: true,
+      message: updated
+        ? 'Application updated successfully'
+        : 'Application not found',
+      data: updated,
+    };
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.recruitmentApplicationService.remove(+id);
+  async remove(@Param('id') id: string) {
+    const deleted = await this.applicationService.remove(id);
+    return {
+      success: !!deleted,
+      message: deleted
+        ? 'Application deleted successfully'
+        : 'Application not found',
+      data: deleted,
+    };
   }
 }
