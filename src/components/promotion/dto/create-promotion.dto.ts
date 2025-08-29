@@ -14,8 +14,9 @@ export class CreatePromotionDto {
   @IsString()
   newPosition: string;
 
+  @IsOptional()
   @IsDateString()
-  requestDate: string;
+  requestDate?: string;
 
   @IsOptional()
   @IsEnum(STATUS)

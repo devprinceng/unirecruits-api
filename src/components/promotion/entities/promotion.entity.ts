@@ -31,7 +31,10 @@ export class Promotion extends Model<Promotion> {
   @Column({ type: DataType.STRING })
   newPosition: string;
 
-  @Column({ type: DataType.DATE })
+  @Column({
+    type: DataType.DATE,
+    defaultValue: DataType.NOW,
+  })
   requestDate: Date;
 
   @Column({
