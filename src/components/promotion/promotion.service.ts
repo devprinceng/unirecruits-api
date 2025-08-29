@@ -4,7 +4,6 @@ import { UpdatePromotionDto } from './dto/update-promotion.dto';
 import { InjectModel } from '@nestjs/sequelize';
 import { Promotion } from './entities/promotion.entity';
 import { ApiResponse } from 'src/common/interfaces/api-response';
-import { CreationAttributes } from 'sequelize';
 
 @Injectable()
 export class PromotionService {
@@ -27,19 +26,65 @@ export class PromotionService {
     };
   }
 
-  findAll() {
-    return `This action returns all promotion`;
+  async findAll(): Promise<ApiResponse<Promotion[]>> {
+    const promotions = await this.promotionModel.findAll();
+    return {
+      success: true,
+      message: 'All promotions retrieved successfully',
+      data: promotions,
+    };
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} promotion`;
+  async findOne(id: string): Promise<ApiResponse<Promotion | null>> {
+    const promotion = await this.promotionModel.findByPk(id);
+    if (!promotion) {
+      return {
+        success: false,
+        message: `Promotion not found`,
+        data: null,
+      };
+    }
+    return {
+      success: true,
+      message: `Promotion retrieved successfully`,
+      data: promotion,
+    };
   }
 
-  update(id: number, updatePromotionDto: UpdatePromotionDto) {
-    return `This action updates a #${id} promotion`;
+  async update(
+    id: string,
+    updatePromotionDto: UpdatePromotionDto,
+  ): Promise<ApiResponse<Promotion | null>> {
+    const promotion = await this.promotionModel.findByPk(id);
+    if (!promotion) {
+      return {
+        success: false,
+        message: `Promotion not found`,
+        data: null,
+      };
+    }
+    await promotion.update(updatePromotionDto as any);
+    return {
+      success: true,
+      message: `Promotion updated successfully`,
+      data: promotion,
+    };
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} promotion`;
+  async remove(id: string): Promise<ApiResponse<null>> {
+    const promotion = await this.promotionModel.findByPk(id);
+    if (!promotion) {
+      return {
+        success: false,
+        message: `Promotion not found`,
+        data: null,
+      };
+    }
+    await promotion.destroy();
+    return {
+      success: true,
+      message: `Promotion removed successfully`,
+      data: null,
+    };
   }
 }
