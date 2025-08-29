@@ -15,16 +15,12 @@ export class AuthService {
 
   async validateUser(loginDto: LoginDto) {
     const user = await this.UserService.findByEmail(loginDto.email);
-    console.log('Validating user with email:', user);
     if (!user) throw new UnauthorizedException('Invalid email or password');
-    console.log('User found:', user.email);
-    console.log('Stored hashed password:', user.password);
-    console.log('Provided password:', loginDto.password);
+
     const isPasswordValid = await bcrypt.compare(
       loginDto.password,
       user.password,
     );
-    console.log('Password valid:', isPasswordValid);
     return isPasswordValid ? user : null;
   }
 
@@ -40,15 +36,17 @@ export class AuthService {
       id: user.id,
       firstName: user.firstName,
       lastName: user.lastName,
-      email: user.email,
+      // email: user.email,
       role: user.role,
     };
 
     return {
       code: 200,
       message: 'Login Successful',
-      token: access_token,
-      user: userResponse,
+      data: {
+        token: access_token,
+        user: userResponse,
+      },
     };
   }
 
