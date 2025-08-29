@@ -1,4 +1,5 @@
-import { IsString, IsDateString, IsOptional } from 'class-validator';
+import { IsString, IsDateString, IsOptional, IsEnum } from 'class-validator';
+import { STATUS } from 'src/enums/status.enum';
 
 export class CreatePromotionDto {
   @IsString()
@@ -17,8 +18,8 @@ export class CreatePromotionDto {
   requestDate: string;
 
   @IsOptional()
-  @IsString()
-  status?: 'pending' | 'approved' | 'rejected';
+  @IsEnum(STATUS)
+  status?: STATUS;
 }
 
 export class UpdatePromotionRequestDto {

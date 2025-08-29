@@ -7,6 +7,7 @@ import {
   BelongsTo,
 } from 'sequelize-typescript';
 import { User } from '../../user/entities/user.entity';
+import { STATUS } from 'src/enums/status.enum';
 
 @Table({ tableName: 'promotions' })
 export class Promotion extends Model<Promotion> {
@@ -34,7 +35,7 @@ export class Promotion extends Model<Promotion> {
   requestDate: Date;
 
   @Column({
-    type: DataType.ENUM('pending', 'approved', 'rejected'),
+    type: DataType.ENUM(...Object.values(STATUS)),
     defaultValue: 'pending',
   })
   status: 'pending' | 'approved' | 'rejected';
