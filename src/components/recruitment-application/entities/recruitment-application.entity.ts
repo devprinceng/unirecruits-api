@@ -21,6 +21,9 @@ export class Application extends Model<Application> {
   @Column(DataType.UUID)
   recruitmentId: string;
 
+  @BelongsTo(() => Recruitment)
+  recruitment: Recruitment;
+
   @Column(DataType.STRING)
   applicantName: string;
 

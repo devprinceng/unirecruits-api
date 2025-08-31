@@ -1,19 +1,11 @@
 import { Module } from '@nestjs/common';
-import { EventEmitterModule } from '@nestjs/event-emitter';
-import { MailListener } from './listeners/mail.listener';
+import { ApplicationListener } from './listeners/application.listener';
 import { LoggingListener } from './listeners/logging.listener';
+import { MailModule } from '../mail/mail.module';
 
 @Module({
-  imports: [
-    EventEmitterModule.forRoot({
-      // optional configs:
-      wildcard: true,
-      delimiter: '.',
-      newListener: false,
-      removeListener: false,
-      maxListeners: 10,
-    }),
-  ],
-  providers: [MailListener, LoggingListener],
+  imports: [MailModule],
+  providers: [ApplicationListener, LoggingListener],
+  exports: [], // listeners are auto-wired by @OnEvent, no need to export
 })
 export class EventsModule {}

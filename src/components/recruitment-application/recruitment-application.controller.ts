@@ -22,7 +22,7 @@ export class RecruitmentApplicationController {
 
   @Post()
   @UseInterceptors(
-    FileInterceptor('resumeUrl', {
+    FileInterceptor('resume', {
       dest: './uploads/applicants-resume',
     }),
   )

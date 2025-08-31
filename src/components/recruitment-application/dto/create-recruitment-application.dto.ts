@@ -1,4 +1,4 @@
-import { IsEmail, IsString, IsUUID } from 'class-validator';
+import { IsEmail, IsOptional, IsString, IsUUID } from 'class-validator';
 
 export class CreateApplicationDto {
   @IsUUID()
@@ -10,6 +10,7 @@ export class CreateApplicationDto {
   @IsEmail()
   email: string;
 
+  @IsOptional()
   @IsString()
-  resumeUrl: string;
+  resumeUrl?: string;
 }

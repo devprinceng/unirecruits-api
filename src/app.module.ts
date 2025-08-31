@@ -1,8 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AppService } from './app.service';
 import { AppController } from './app.controller';
-// import { PromotionModule } from './components/promotion/promotion.module';
-// import { RecruitmentsModule } from './components/recruitments/recruitments.module';
 import { AuthController } from './auth/auth.controller';
 import { AuthModule } from './auth/auth.module';
 import { User } from './components/user/entities/user.entity';
@@ -15,9 +13,13 @@ import { PromotionModule } from './components/promotion/promotion.module';
 import { Application } from './components/recruitment-application/entities/recruitment-application.entity';
 import { RecruitmentApplicationModule } from './components/recruitment-application/recruitment-application.module';
 import { EventsModule } from './shared/events/events.module';
+import { ConfigModule } from '@nestjs/config';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 
 @Module({
   imports: [
+    ConfigModule.forRoot(),
+    EventEmitterModule.forRoot(),
     SequelizeModule.forRoot({
       dialect: 'mysql',
       host: 'localhost',

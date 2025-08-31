@@ -9,6 +9,8 @@ import { InjectModel } from '@nestjs/sequelize';
 import { CreateApplicationDto } from './dto/create-recruitment-application.dto';
 import { UpdateApplicationDto } from './dto/update-recruitment-application.dto';
 import { CreationAttributes } from 'sequelize';
+import { Recruitment } from '../recruitments/entities/recruitment.entity';
+import { RecruitmentsService } from '../recruitments/recruitments.service';
 
 @Injectable()
 export class RecruitmentApplicationService {
@@ -16,11 +18,16 @@ export class RecruitmentApplicationService {
     @InjectModel(Application)
     private readonly applicationModel: typeof Application,
     private readonly eventEmitter: EventEmitter2,
+    private readonly recruitmentService: RecruitmentsService,
   ) {}
 
   async create(createApplicationDto: CreateApplicationDto, filename: string) {
+    //check if user already applied
     const existingApplicant = await this.applicationModel.findOne({
-      where: { email: createApplicationDto.email },
+      where: {
+        email: createApplicationDto.email,
+        recruitmentId: createApplicationDto.recruitmentId,
+      },
     });
 
     if (existingApplicant) {
@@ -30,6 +37,13 @@ export class RecruitmentApplicationService {
         data: null,
       });
     }
+    // get the job posting:
+    let recruitmentData = await this.recruitmentService.findOne(
+      createApplicationDto.recruitmentId,
+    );
+
+    const { data } = recruitmentData;
+    const jobTitle = data.title;
 
     const newApplicant = await this.applicationModel.create({
       ...createApplicationDto,
@@ -39,6 +53,7 @@ export class RecruitmentApplicationService {
     this.eventEmitter.emit('application.created', {
       email: createApplicationDto.email,
       name: createApplicationDto.applicantName,
+      jobTitle: jobTitle,
     });
 
     return {
