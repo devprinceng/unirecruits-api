@@ -27,7 +27,7 @@ export class UserController {
   @Post()
   @UseInterceptors(
     FileInterceptor('resume', {
-      dest: './uploads',
+      dest: './uploads/staff-resume',
     }),
   )
   async create(

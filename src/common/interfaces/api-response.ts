@@ -1,5 +1,6 @@
 export interface ApiResponse<T> {
-  success: boolean;
+  success?: boolean;
   message: string;
-  data?: T;
+  data?: T | T[];
+  code?: number;
 }

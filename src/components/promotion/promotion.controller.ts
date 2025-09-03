@@ -33,6 +33,12 @@ export class PromotionController {
     return this.promotionService.findAll();
   }
 
+  // Get all promotions for a specific staff
+  @Get('staff/:staffId')
+  findByStaffId(@Param('staffId') staffId: string) {
+    return this.promotionService.findByStaffId(staffId);
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.promotionService.findOne(id);

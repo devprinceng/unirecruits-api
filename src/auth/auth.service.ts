@@ -36,8 +36,11 @@ export class AuthService {
       id: user.id,
       firstName: user.firstName,
       lastName: user.lastName,
-      // email: user.email,
+      email: user.email,
+      phone: user.phone,
+      resumeUrl: user.resumeUrl,
       role: user.role,
+      designation: `${user.designation} / ${user.currentLevel}`,
     };
 
     return {

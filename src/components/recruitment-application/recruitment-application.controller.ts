@@ -43,12 +43,7 @@ export class RecruitmentApplicationController {
 
   @Get()
   async findAll() {
-    const applications = await this.applicationService.findAll();
-    return {
-      success: true,
-      message: 'Applications retrieved successfully',
-      data: applications,
-    };
+    return await this.applicationService.findAll();
   }
 
   @Get(':id')

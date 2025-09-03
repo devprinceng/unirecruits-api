@@ -24,7 +24,7 @@ export class AuthController {
   @UseInterceptors(
     FileInterceptor('resume', {
       storage: diskStorage({
-        destination: './uploads',
+        destination: './uploads/staff-resume',
         filename: (req, file, callback) => {
           // keep original extension
           const uniqueSuffix =

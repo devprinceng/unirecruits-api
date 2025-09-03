@@ -9,7 +9,6 @@ import { InjectModel } from '@nestjs/sequelize';
 import { CreateApplicationDto } from './dto/create-recruitment-application.dto';
 import { UpdateApplicationDto } from './dto/update-recruitment-application.dto';
 import { CreationAttributes } from 'sequelize';
-import { Recruitment } from '../recruitments/entities/recruitment.entity';
 import { RecruitmentsService } from '../recruitments/recruitments.service';
 
 @Injectable()
@@ -64,11 +63,32 @@ export class RecruitmentApplicationService {
   }
 
   async findAll() {
-    const applications = await this.applicationModel.findAll();
+    // const applications = await this.applicationModel.findAll();
+    const applications = await this.applicationModel.findAll({
+      include: [{ association: 'recruitment' }], // association alias
+      order: [['createdAt', 'DESC']],
+    });
+
     return {
       success: true,
       message: 'Applications fetched successfully',
       data: applications.map((application) => application.get({ plain: true })),
+    };
+  }
+
+  async findByRecruitmentID(recruitmentID: string) {
+    const applications = await this.applicationModel.findAll({
+      where: { recruitmentId: recruitmentID },
+    });
+
+    if (!applications || applications.length === 0) {
+      throw new NotFoundException(`No applications found for this recruitment`);
+    }
+
+    return {
+      success: true,
+      message: 'Applications fetched successfully',
+      data: applications.map((app) => app.get({ plain: true })),
     };
   }
 

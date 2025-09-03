@@ -87,4 +87,24 @@ export class PromotionService {
       data: null,
     };
   }
+
+  async findByStaffId(staffId: string): Promise<ApiResponse<Promotion[]>> {
+    const promotions = await this.promotionModel.findAll({
+      where: { staffId }, // assumes Promotion has staffId column
+    });
+
+    if (!promotions || promotions.length === 0) {
+      return {
+        success: false,
+        message: `No promotions found for staff with id ${staffId}`,
+        data: [],
+      };
+    }
+
+    return {
+      success: true,
+      message: `Promotions retrieved successfully`,
+      data: promotions,
+    };
+  }
 }

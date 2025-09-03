@@ -11,6 +11,7 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import * as bcrypt from 'bcrypt';
 import { CreationAttributes } from 'sequelize';
 import { UserResponseDto } from './dto/user-response.dto';
+import { ApiResponse } from 'src/common/interfaces/api-response';
 
 @Injectable()
 export class UserService {
@@ -41,14 +42,22 @@ export class UserService {
     const { password, ...safeUser } = newUser.get({ plain: true });
 
     return {
+      success: true,
       message: 'User registered successfully',
-      code: 201,
+      code: 200,
       data: safeUser,
     };
   }
 
-  async findAll(): Promise<User[]> {
-    return await this.userModel.findAll();
+  async findAll(): Promise<ApiResponse<User>> {
+    const users: User[] = await this.userModel.findAll({
+      attributes: { exclude: ['password'] },
+    });
+    return {
+      message: 'User registered successfully',
+      code: 201,
+      data: users,
+    };
   }
 
   async findOne(id: string): Promise<User> {
