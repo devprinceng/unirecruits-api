@@ -30,13 +30,21 @@ export class UserService {
       });
     }
 
-    const hashedPassword = await bcrypt.hash(dto.password, 10);
+    if (!dto.password || typeof dto.password !== 'string') {
+      throw new UnauthorizedException({
+        message: 'Password is required and must be a string',
+        code: 400,
+        data: null,
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(dto.password as string, 10);
 
     const newUser = await this.userModel.create({
       ...dto,
       password: hashedPassword,
       resumeUrl: filename,
-    } as CreationAttributes<User>);
+    } as any);
 
     // strip password safely
     const { password, ...safeUser } = newUser.get({ plain: true });

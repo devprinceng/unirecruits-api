@@ -37,7 +37,7 @@ export class RecruitmentApplicationService {
       });
     }
     // get the job posting:
-    let recruitmentData = await this.recruitmentService.findOne(
+    const recruitmentData = await this.recruitmentService.findOne(
       createApplicationDto.recruitmentId,
     );
 
@@ -132,7 +132,7 @@ export class RecruitmentApplicationService {
     return {
       success: true,
       message: 'Application deleted successfully',
-      data: application,
+      data: [],
     };
   }
 }

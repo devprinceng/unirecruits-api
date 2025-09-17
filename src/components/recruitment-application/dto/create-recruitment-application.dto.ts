@@ -13,4 +13,8 @@ export class CreateApplicationDto {
   @IsOptional()
   @IsString()
   resumeUrl?: string;
+
+  @IsOptional()
+  @IsString()
+  coverLetter?: string;
 }

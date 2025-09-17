@@ -13,6 +13,8 @@ import { RecruitmentApplicationService } from './recruitment-application.service
 import { CreateApplicationDto } from './dto/create-recruitment-application.dto';
 import { UpdateApplicationDto } from './dto/update-recruitment-application.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { extname } from 'path';
+import { diskStorage } from 'multer';
 
 @Controller('applications')
 export class RecruitmentApplicationController {
@@ -23,22 +25,23 @@ export class RecruitmentApplicationController {
   @Post()
   @UseInterceptors(
     FileInterceptor('resume', {
-      dest: './uploads/applicants-resume',
+      storage: diskStorage({
+        destination: './uploads/applicants-resume',
+        filename: (req, file, callback) => {
+          // keep original extension
+          const uniqueSuffix =
+            Date.now() + '-' + Math.round(Math.random() * 1e9);
+          callback(null, uniqueSuffix + extname(file.originalname));
+        },
+      }),
     }),
   )
   async create(
     @Body() dto: CreateApplicationDto,
-    @UploadedFile() file?: Express.Multer.File,
+    @UploadedFile() resume?: Express.Multer.File,
   ) {
-    const application = await this.applicationService.create(
-      dto,
-      file?.filename as string,
-    );
-    return {
-      success: true,
-      message: 'Application submitted successfully',
-      data: application,
-    };
+    const resumePath = resume?.path as string;
+    return await this.applicationService.create(dto, resumePath);
   }
 
   @Get()
@@ -48,37 +51,16 @@ export class RecruitmentApplicationController {
 
   @Get(':id')
   async findOne(@Param('id') id: string) {
-    const application = await this.applicationService.findOne(id);
-    return {
-      success: true,
-      message: application
-        ? 'Application retrieved successfully'
-        : 'Application not found',
-      data: application,
-    };
+    return await this.applicationService.findOne(id);
   }
 
   @Patch(':id')
   async update(@Param('id') id: string, @Body() dto: UpdateApplicationDto) {
-    const updated = await this.applicationService.update(id, dto);
-    return {
-      success: true,
-      message: updated
-        ? 'Application updated successfully'
-        : 'Application not found',
-      data: updated,
-    };
+    return await this.applicationService.update(id, dto);
   }
 
   @Delete(':id')
   async remove(@Param('id') id: string) {
-    const deleted = await this.applicationService.remove(id);
-    return {
-      success: !!deleted,
-      message: deleted
-        ? 'Application deleted successfully'
-        : 'Application not found',
-      data: deleted,
-    };
+    return await this.applicationService.remove(id);
   }
 }

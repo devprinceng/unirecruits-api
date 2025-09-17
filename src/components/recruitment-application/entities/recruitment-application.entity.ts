@@ -33,6 +33,9 @@ export class Application extends Model<Application> {
   @Column(DataType.TEXT)
   resumeUrl: string;
 
+  @Column(DataType.TEXT)
+  coverLetter?: string;
+
   @Column({
     type: DataType.ENUM('submitted', 'reviewed', 'shortlisted', 'rejected'),
     defaultValue: 'submitted',
