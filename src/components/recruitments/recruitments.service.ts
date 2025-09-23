@@ -8,11 +8,17 @@ import { Recruitment } from './entities/recruitment.entity';
 import { CreateRecruitmentDto } from './dto/create-recruitment.dto';
 import { UpdateRecruitmentDto } from './dto/update-recruitment.dto';
 import { CreationAttributes } from 'sequelize';
+import { User } from '../user/entities/user.entity';
+import { Promotion } from '../promotion/entities/promotion.entity';
+import { Application } from '../recruitment-application/entities/recruitment-application.entity';
 
 @Injectable()
 export class RecruitmentsService {
   constructor(
     @InjectModel(Recruitment) private recruitmentModel: typeof Recruitment,
+    @InjectModel(User) private userModel: typeof User,
+    @InjectModel(Promotion) private promotionModel: typeof Promotion,
+    @InjectModel(Application) private applicationModel: typeof Application,
   ) {}
 
   async create(createRecruitmentDto: CreateRecruitmentDto) {
@@ -116,5 +122,40 @@ export class RecruitmentsService {
       code: 200,
       data: null,
     };
+  }
+
+  async getStats() {
+    try {
+      // Get count of all staff users (role = 'staff')
+      const staffCount = await this.userModel.count({
+        where: { role: 'staff' },
+      });
+
+      // Get count of all promotions
+      const promotionCount = await this.promotionModel.count();
+
+      // Get count of all recruitments
+      const recruitmentCount = await this.recruitmentModel.count();
+
+      // Get count of all applications
+      const applicationCount = await this.applicationModel.count();
+
+      return {
+        message: 'Statistics retrieved successfully',
+        code: 200,
+        data: {
+          staffs: staffCount,
+          promotions: promotionCount,
+          recruitments: recruitmentCount,
+          applications: applicationCount,
+        },
+      };
+    } catch (error) {
+      throw new BadRequestException({
+        message: 'Failed to retrieve statistics',
+        code: 400,
+        error: (error as any)?.message ?? String(error),
+      });
+    }
   }
 }

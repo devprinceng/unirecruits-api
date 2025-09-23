@@ -33,16 +33,32 @@ export class AdminRecruitmentsController {
     return this.recruitmentsService.create(createRecruitmentDto);
   }
 
+  @Get()
+  findAll() {
+    return this.recruitmentsService.findAll();
+  }
+
+  @Get('/:recruitmentId/applications')
+  getApplications(@Param('recruitmentId') recruitmentID: string) {
+    return this.applicationService.findByRecruitmentID(recruitmentID);
+  }
+
+  @Get('/stats')
+  getStats() {
+    return this.recruitmentsService.getStats();
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.recruitmentsService.findOne(id);
+  }
+
   @Patch(':id')
   update(
     @Param('id') id: string,
     @Body() updateRecruitmentDto: UpdateRecruitmentDto,
   ) {
     return this.recruitmentsService.update(id, updateRecruitmentDto);
-  }
-  @Get('/:recruitmentId/applications')
-  getApplications(@Param('recruitmentId') recruitmentID: string) {
-    return this.applicationService.findByRecruitmentID(recruitmentID);
   }
 
   @Delete(':id')
