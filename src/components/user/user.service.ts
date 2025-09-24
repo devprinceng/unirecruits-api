@@ -44,6 +44,7 @@ export class UserService {
       ...dto,
       password: hashedPassword,
       resumeUrl: filename,
+      role: dto.role || 'user', // Default to 'user' if no role is provided
     } as any);
 
     // strip password safely

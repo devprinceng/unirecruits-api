@@ -28,8 +28,9 @@ export class CreateUserDto {
   @IsString()
   designation?: string;
 
-  @IsEnum(['admin', 'staff'])
-  role: 'admin' | 'staff';
+  @IsOptional()
+  @IsEnum(['admin', 'staff', 'user'])
+  role?: 'admin' | 'staff' | 'user';
 
   @IsOptional()
   @IsDateString()

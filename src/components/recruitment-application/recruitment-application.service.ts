@@ -92,6 +92,20 @@ export class RecruitmentApplicationService {
     };
   }
 
+  async findByUserEmail(email: string) {
+    const applications = await this.applicationModel.findAll({
+      where: { email: email },
+      include: [{ association: 'recruitment' }],
+      order: [['createdAt', 'DESC']],
+    });
+
+    return {
+      success: true,
+      message: 'User applications fetched successfully',
+      data: applications.map((application) => application.get({ plain: true })),
+    };
+  }
+
   async findOne(id: string) {
     const application = await this.applicationModel.findByPk(id);
     if (!application) {
@@ -104,20 +118,52 @@ export class RecruitmentApplicationService {
     };
   }
 
-  async update(id: string, updateApplicationDto: UpdateApplicationDto) {
-    const [affectedCount, affectedRows] = await this.applicationModel.update(
-      updateApplicationDto,
-      { where: { id }, returning: true },
-    );
+  // async update(id: string, updateApplicationDto: UpdateApplicationDto) {
+  //   // First, check if the application exists
+  //   const existingApplication = await this.applicationModel.findByPk(id);
+  //   if (!existingApplication) {
+  //     throw new NotFoundException(`${id} Application not found`);
+  //   }
 
-    if (affectedCount === 0) {
-      throw new NotFoundException(`Application not found`);
+  //   // Update the application
+  //   const [affectedCount] = await this.applicationModel.update(
+  //     updateApplicationDto,
+  //     { where: { id } },
+  //   );
+
+  //   if (affectedCount === 0) {
+  //     throw new NotFoundException(`${id} Application not found`);
+  //   }
+
+  //   // Fetch the updated application
+  //   const updatedApplication = await this.applicationModel.findByPk(id, {
+  //     include: [{ association: 'recruitment' }],
+  //   });
+
+  //   return {
+  //     success: true,
+  //     message: 'Application updated successfully',
+  //   };
+  // }
+  async update(id: string, updateApplicationDto: UpdateApplicationDto) {
+    // First, check if the application exists
+    const existingApplication = await this.applicationModel.findByPk(id);
+    if (!existingApplication) {
+      throw new NotFoundException(`${id} Application not found`);
     }
+
+    // Perform the update (no need to check affectedCount since we already verified existence)
+    await existingApplication.update(updateApplicationDto);
+
+    // Reload to get updated data + associations
+    await existingApplication.reload({
+      include: [{ association: 'recruitment' }],
+    });
 
     return {
       success: true,
-      message: 'Application updated successfully',
-      data: affectedRows[0],
+      message: `Application updated successfully`,
+      data: existingApplication.get({ plain: true }),
     };
   }
 

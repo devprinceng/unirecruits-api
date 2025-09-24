@@ -8,7 +8,7 @@ export class UserResponseDto {
   phone?: string;
   department?: string;
   designation?: string;
-  role: 'admin' | 'staff';
+  role: 'admin' | 'staff' | 'user';
   dateOfEmployment?: Date;
   promotionStatus?: string;
   currentLevel?: string;

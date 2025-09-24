@@ -8,6 +8,8 @@ import {
   Patch,
   UseInterceptors,
   UploadedFile,
+  UseGuards,
+  Request,
 } from '@nestjs/common';
 import { RecruitmentApplicationService } from './recruitment-application.service';
 import { CreateApplicationDto } from './dto/create-recruitment-application.dto';
@@ -15,6 +17,7 @@ import { UpdateApplicationDto } from './dto/update-recruitment-application.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { extname } from 'path';
 import { diskStorage } from 'multer';
+import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 
 @Controller('applications')
 export class RecruitmentApplicationController {
@@ -47,6 +50,13 @@ export class RecruitmentApplicationController {
   @Get()
   async findAll() {
     return await this.applicationService.findAll();
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('user/my-applications')
+  async findUserApplications(@Request() req: any) {
+    const userEmail = req.user.email;
+    return await this.applicationService.findByUserEmail(userEmail);
   }
 
   @Get(':id')

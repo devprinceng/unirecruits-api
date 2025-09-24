@@ -20,7 +20,7 @@ export class CreatePromotionDto {
 
   @IsOptional()
   @IsEnum(STATUS)
-  status?: STATUS;
+  status?: 'pending' | 'approved' | 'rejected';
 }
 
 export class UpdatePromotionRequestDto {
@@ -33,6 +33,6 @@ export class UpdatePromotionRequestDto {
   newPosition?: string;
 
   @IsOptional()
-  @IsString()
+  @IsEnum(STATUS)
   status?: 'pending' | 'approved' | 'rejected';
 }

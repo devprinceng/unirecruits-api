@@ -34,8 +34,12 @@ export class User extends Model<User> {
   @Column({ type: DataType.STRING })
   designation: string;
 
-  @Column({ type: DataType.ENUM('admin', 'staff'), allowNull: false })
-  role: 'admin' | 'staff';
+  @Column({
+    type: DataType.ENUM('admin', 'staff', 'user'),
+    allowNull: false,
+    defaultValue: 'user',
+  })
+  role: 'admin' | 'staff' | 'user';
 
   @Column({ type: DataType.DATE })
   dateOfEmployment: Date;
@@ -62,4 +66,5 @@ export class User extends Model<User> {
 export enum Role {
   Admin = 'admin',
   Staff = 'staff',
+  User = 'user',
 }
