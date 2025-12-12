@@ -26,7 +26,7 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
       port: 3306,
       username: 'root',
       password: '',
-      database: 'unirecruits_db',
+      database: 'unirecruits_odey_db',
       models: [User, Promotion, Recruitment, Application],
       autoLoadModels: true,
       synchronize: true,
