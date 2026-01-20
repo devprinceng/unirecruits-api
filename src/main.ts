@@ -11,7 +11,11 @@ async function bootstrap() {
   app.setGlobalPrefix('api');
 
   app.enableCors({
-    origin: ['http://localhost:9002', 'http://localhost:3001'], //fronted url
+    origin: [
+      'http://localhost:9002',
+      'http://localhost:3001',
+      'http://localhost:9005',
+    ], //fronted url
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
   });

@@ -17,22 +17,22 @@ export class Recruitment extends Model<Recruitment> {
   declare id: string;
 
   @Column({ type: DataType.STRING, allowNull: false })
-  title: string;
+  declare title: string;
 
   @Column({ type: DataType.STRING, allowNull: false })
-  department: string;
+  declare department: string;
 
   @Column({ type: DataType.TEXT })
-  description: string;
+  declare description: string;
 
   @Column({ type: DataType.JSON })
-  requirements: string[];
+  declare requirements: string[];
 
   @Column({ type: DataType.DATE })
-  closingDate: Date;
+  declare closingDate: Date;
 
   @Column({ type: DataType.ENUM('open', 'closed'), defaultValue: 'open' })
-  status: 'open' | 'closed';
+  declare status: 'open' | 'closed';
 
   @HasMany(() => Application)
   applications: Application[];
