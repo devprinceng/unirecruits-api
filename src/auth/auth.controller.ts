@@ -12,7 +12,9 @@ import { CreateUserDto } from 'src/components/user/dto/create-user.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
+@ApiTags('Authentication Routes')
 @Controller('auth')
 export class AuthController {
   constructor(
@@ -20,6 +22,7 @@ export class AuthController {
     private userService: UserService,
   ) {}
 
+  @ApiOperation({ summary: 'Register a new user' })
   @Post('register')
   @UseInterceptors(
     FileInterceptor('resume', {
